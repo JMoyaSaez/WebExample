@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#10182a">
+  <meta name="description" content="Laboratorio interactivo para aprender CSS3 con ejemplos prácticos, código en directo y criterios de HCI.">
+  <title>CSS³ Lab — Laboratorio interactivo de HCI</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./labs.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Saltar al contenido principal</a>
+  <div class="app-shell">
+    <div class="menu-backdrop" id="menuBackdrop" hidden></div>
+    <aside class="sidebar" id="sidebar" aria-label="Catálogo de ejemplos CSS3">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">{ }</div>
+        <div><span class="brand-name">CSS<sup>3</sup> LAB</span><span class="brand-caption">PLAYGROUND · HCI</span></div>
+        <button class="icon-button side-close" id="closeMenu" type="button" aria-label="Cerrar menú">×</button>
+      </div>
+      <div class="course-label"><span class="course-dot"></span> Unidad 9 · Clase práctica</div>
+      <div class="progress-card">
+        <div class="progress-head"><span>Tu recorrido</span><strong id="progressCount">0/16</strong></div>
+        <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+        <p>Explora ejemplos, experimenta y aprende a justificar cada decisión de diseño.</p>
+      </div>
+      <nav id="labNavigation" class="lab-navigation" aria-label="Seleccionar ejemplo CSS3"></nav>
+      <div class="sidebar-footer">
+        <span class="footer-spark" aria-hidden="true">✳</span>
+        <p><strong>Aprender haciendo.</strong><br>HTML5 + CSS3 + JavaScript puro.</p>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-start">
+          <button class="icon-button menu-trigger" id="openMenu" type="button" aria-label="Abrir catálogo" aria-controls="sidebar" aria-expanded="false">
+            <span aria-hidden="true">☰</span>
+          </button>
+          <span class="crumb-label">EUNIV / HCI</span><span class="crumb-sep">/</span><strong>Laboratorio CSS3</strong>
+        </div>
+        <div class="topbar-actions">
+          <span class="offline-pill"><span aria-hidden="true"></span> Sin dependencias</span>
+          <button class="top-action" id="themeToggle" type="button" aria-label="Cambiar tema visual">◐ <span>Tema</span></button>
+        </div>
+      </header>
+
+      <main id="mainContent">
+        <section class="hero" aria-labelledby="heroTitle">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> APRENDE · EXPERIMENTA · APLICA</div>
+            <h1 id="heroTitle">El CSS se entiende <em>cuando lo tocas.</em></h1>
+            <p>Un laboratorio visual con ejemplos reales. Cambia valores, observa el resultado y llévate el código a tus proyectos web.</p>
+            <div class="hero-stats" aria-label="Características del laboratorio">
+              <span><b>16</b> experimentos</span><span><b>100%</b> interactivo</span><span><b>0</b> frameworks</span>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-window">
+              <div class="art-bar"><i></i><i></i><i></i><span>styles.css</span></div>
+              <div class="art-code"><span class="art-pink">.interfaz</span> {<br><span class="art-indent art-blue">display</span>: <span class="art-yellow">grid</span>;<br><span class="art-indent art-blue">gap</span>: <span class="art-yellow">24px</span>;<br><span class="art-indent art-blue">transform</span>: <span class="art-yellow">scale(1)</span>;<br>}</div>
+              <div class="art-shape art-shape-one"></div><div class="art-shape art-shape-two"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="learning-note" aria-label="Cómo utilizar el laboratorio">
+          <span class="learning-note-icon" aria-hidden="true">✦</span>
+          <div><strong>Cómo se usa</strong><span>Elige una técnica, mueve sus controles, analiza el cambio visual y copia el CSS. Cada ejemplo incluye una pregunta de HCI.</span></div>
+          <span class="learning-tag">METODOLOGÍA PRÁCTICA</span>
+        </section>
+
+        <section id="lesson" class="lesson" aria-labelledby="lessonTitle">
+          <div class="lesson-head">
+            <div class="lesson-ident">
+              <div class="lesson-kicker"><span id="lessonCategory">FUNDAMENTOS</span><span class="kicker-divider"></span><span id="lessonIndex">01 DE 16</span></div>
+              <h2 id="lessonTitle">El modelo de caja</h2>
+              <p id="lessonDescription">Cada elemento ocupa espacio. Aprende a diferenciar contenido, relleno, borde y margen.</p>
+            </div>
+            <div class="lesson-arrows">
+              <button id="prevLab" class="nav-arrow" type="button" aria-label="Ejemplo anterior">←</button>
+              <button id="nextLab" class="nav-arrow nav-arrow-primary" type="button" aria-label="Ejemplo siguiente">→</button>
+            </div>
+          </div>
+
+          <div class="workbench">
+            <div class="workbench-left">
+              <div class="panel preview-panel">
+                <div class="panel-heading"><div><span class="live-dot"></span><strong>Vista previa</strong><span class="muted">Los cambios se aplican al instante</span></div><button id="resetLab" class="small-button" type="button">Restablecer</button></div>
+                <div class="demo-surface" id="demoSurface"><div class="demo-stage" id="demoStage" aria-label="Resultado visual del CSS"></div></div>
+                <div class="panel-footnote"><span id="previewLabel">Interfaz de ejemplo</span><span>Interactúa también con los elementos</span></div>
+              </div>
+
+              <div class="panel controls-panel">
+                <div class="section-title-row"><div><span class="section-icon" aria-hidden="true">≡</span><h3>Controles de diseño</h3></div><span class="adjust-pill">EDITA EL CSS</span></div>
+                <div class="controls-grid" id="controls"></div>
+                <p class="controls-help">Consejo: cambia un valor cada vez para identificar su efecto.</p>
+              </div>
+            </div>
+
+            <div class="workbench-right">
+              <div class="code-panel panel">
+                <div class="code-header"><div class="code-title"><span class="code-icon" aria-hidden="true">&lt;/&gt;</span><strong>Código del ejemplo</strong></div><button class="copy-button" id="copyCode" type="button">Copiar código</button></div>
+                <div class="code-tabs" role="tablist" aria-label="Lenguaje del ejemplo">
+                  <button class="code-tab is-active" role="tab" id="tabCss" aria-selected="true" aria-controls="codeOutput" data-code-tab="css" type="button">CSS3</button>
+                  <button class="code-tab" role="tab" id="tabHtml" aria-selected="false" aria-controls="codeOutput" data-code-tab="html" type="button">HTML5</button>
+                  <button class="code-tab" role="tab" id="tabJs" aria-selected="false" aria-controls="codeOutput" data-code-tab="js" type="button">JS</button>
+                </div>
+                <pre class="code-output" id="codeOutput" tabindex="0"><code id="codeText"></code></pre>
+                <div class="code-footer"><span><span class="mini-live-dot"></span> Código real y reutilizable</span><button id="downloadCode" type="button">Descargar <span id="downloadExtension">.css</span></button></div>
+              </div>
+
+              <div class="insight-card"><div class="insight-label"><span aria-hidden="true">◉</span> CRITERIO HCI</div><p id="hciInsight"></p></div>
+              <div class="challenge-card"><div class="challenge-label"><span aria-hidden="true">⚡</span> MINI RETO · 2 MIN</div><p id="challengeText"></p><button id="hintButton" type="button" aria-expanded="false">Ver una pista</button><p id="hintText" hidden></p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="path-section" aria-labelledby="pathTitle">
+          <div><span class="section-overline">PARA LLEVAR AL AULA</span><h2 id="pathTitle">Una ruta de aprendizaje con sentido</h2><p>Primero domina los fundamentos, después la distribución y finalmente la interacción. En cada etapa, evalúa el resultado desde la experiencia de usuario.</p></div>
+          <div class="path-cards"><div><span>01</span><strong>Comprender</strong><small>¿Qué propiedad produce el efecto?</small></div><div><span>02</span><strong>Experimentar</strong><small>¿Qué cambia cuando modificas un valor?</small></div><div><span>03</span><strong>Evaluar</strong><small>¿Es más claro y accesible para el usuario?</small></div><div><span>04</span><strong>Aplicar</strong><small>¿Puedes llevarlo a tu web y a GitHub?</small></div></div>
+        </section>
+        <footer class="page-footer"><span>CSS³ LAB · Laboratorio didáctico de HCI</span><span>HTML5 · CSS3 · JavaScript · Mobile first</span></footer>
+      </main>
+    </div>
+  </div>
+  <style id="liveCss"></style>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
