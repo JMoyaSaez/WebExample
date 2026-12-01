@@ -1,0 +1,82 @@
+:root { color-scheme: light; --bg: #f2f5fb; --surface: #fff; --text: #192944; --line: #e0e5f0; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible { outline: 3px solid #22bda7; outline-offset: 4px; }
+.skip-link { position: absolute; transform: translateY(-160%); padding: 8px; z-index: 20; background: #102441; color: white; }
+.skip-link:focus { transform: translateY(0); }
+.cabecera { display: flex; justify-content: space-between; align-items: center; padding: 14px clamp(18px,5vw,60px); background: #101c32; color: #fff; }
+.marca { display: flex; align-items: center; gap: 12px; }
+.marca__icono { display: grid; place-items: center; width: 35px; height: 35px; background: #9af0d6; color: #134a3c; border-radius: 10px; font-size: 19px; }
+.marca strong { font-size: 18px; letter-spacing: -.03em; }
+.marca small { font-size: 10px; color: #9bb0c9; letter-spacing: .1em; margin-left: 8px; }
+.tiempo { color: #a7f3dd; font-size: 10px; font-weight: 850; letter-spacing: .12em; }
+.contenedor { max-width: 1000px; padding: 40px 20px 60px; margin: auto; }
+.etiqueta { margin: 0 0 9px; color: #86ead0; font-size: 11px; font-weight: 850; letter-spacing: .13em; }
+.etiqueta--violeta { color: #6b5cda; }
+.intro { padding: clamp(26px,5vw,44px); border-radius: 22px; background: radial-gradient(circle at 86% 20%,#3b568e,transparent 35%), linear-gradient(130deg,#14203b,#24335c); color: #fff; }
+.intro h1 { font-size: clamp(33px,5vw,52px); line-height: 1.1; letter-spacing: -.055em; margin: 0 0 17px; }
+.intro h1 em { font-style: normal; color: #a1eed6; }
+.intro>p:last-child { color: #cad7e9; margin: 0; max-width: 650px; line-height: 1.7; font-size: 14px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; margin-top: 20px; padding: clamp(22px,4vw,32px); }
+.panel h2 { font-size: clamp(20px,3vw,25px); margin: 0 0 20px; letter-spacing: -.03em; }
+.panel__titulo { display: flex; gap: 12px; justify-content: space-between; align-items: start; }
+.pendiente { flex-shrink: 0; padding: 7px 10px; border-radius: 100px; color: #946a1c; background: #fff4dc; border: 1px solid #e9d39f; font-size: 10px; font-weight: 850; }
+.controles { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 11px; }
+.control { min-height: 66px; padding: 11px; border: 1px solid #d6dcf0; border-radius: 13px; background: #f6f7ff; color: #24304a; font: 750 13px system-ui, sans-serif; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: background .2s, transform .2s; }
+.control:hover { background: #eae8ff; transform: translateY(-1px); }
+.control[aria-pressed="true"] { border-color: #9a8fe4; background: #eae6ff; box-shadow: inset 0 0 0 1px #b1a7ef; }
+.control span { width: 36px; height: 36px; background: #e7e4fb; color: #5b4ac6; border-radius: 10px; display: grid; place-items: center; font-weight: 900; font-size: 17px; }
+.pista { margin: 16px 0 10px; color: #63758c; font-size: 12px; }
+.feedback { background: #eef9f4; border: 1px solid #d7eee3; padding: 12px; border-radius: 8px; color: #176f5d; font-size: 12px; margin: 0; }
+.noticia { display: grid; grid-template-columns: .9fr 1fr; overflow: hidden; border-radius: 16px; border: 1px solid #e0e7f2; background: #fafbff; }
+.noticia__visual { min-height: 315px; display: grid; place-items: center; position: relative; overflow: hidden; background: radial-gradient(circle at 76% 18%,#866ed1,transparent 30%),linear-gradient(145deg,#293962,#576abb 60%,#25b5b1); }
+.noticia__orbita { width: 205px; height: 205px; border: 21px solid #ffffff27; border-radius: 50%; transform: rotate(-20deg) scaleX(.8); }
+.noticia__destello { position: absolute; top: 43%; left: 44%; display: grid; place-items: center; width: 85px; height: 85px; border-radius: 23px; background: #a3f4dc; color: #1d5e60; font-size: 43px; box-shadow: 0 0 40px #d5fff69e; animation: distraer 1.25s ease-in-out infinite alternate; }
+@keyframes distraer { from { transform: translateY(-15px) rotate(-13deg) scale(.9); } to { transform: translateY(15px) rotate(13deg) scale(1.13); } }
+.noticia__visual>span { position: absolute; left: 23px; bottom: 23px; font-size: 10px; color: #ebfff9; font-weight: 850; letter-spacing: .12em; }
+.noticia__contenido { padding: clamp(22px,4vw,35px); }
+.noticia__meta { margin: 0; color: #8d81b9; font-size: 10px; font-weight: 800; letter-spacing: .1em; }
+.noticia h3 { color: #1a2c4e; font-size: clamp(21px,2.4vw,28px); letter-spacing: -.04em; line-height: 1.2; margin: 11px 0 20px; }
+/* Problemas intencionados: tipografía pequeña y contraste insuficiente. */
+.noticia__texto { font-size: 12px; line-height: 1.3; color: #a7b3c9; margin: 0 0 15px; }
+.noticia a { display: inline-block; margin-top: 10px; color: #6153c5; font-size: 12px; font-weight: 750; }
+.reflexion { display: flex; align-items: start; gap: 15px; background: #e5f5ee; border: 1px solid #d1e9e1; border-radius: 17px; padding: 23px; margin-top: 20px; }
+.reflexion__icono { width: 32px; height: 32px; flex-shrink: 0; border-radius: 50%; display: grid; place-items: center; color: #fff; background: #21957a; font-weight: 900; }
+.reflexion h2 { margin: 0 0 4px; font-size: 16px; }
+.reflexion p { margin: 0; font-size: 13px; color: #3b7061; }
+.pie { color: #8290a4; text-align: center; font-size: 11px; padding: 22px; }
+
+/* ============================================================
+   TU MISIÓN: completa estos TRES BLOQUES CSS
+   ============================================================ */
+
+/* TODO 1 · TEXTO GRANDE
+   Cuando body tenga la clase "texto-grande",
+   cambia .noticia__texto a font-size: 17px y line-height: 1.7.
+*/
+
+/* TODO 2 · ALTO CONTRASTE
+   Cuando body tenga la clase "alto-contraste",
+   cambia el color de .noticia__texto a #172943.
+*/
+
+/* TODO 3 · REDUCIR MOVIMIENTO
+   Cuando body tenga la clase "movimiento-reducido",
+   aplica animation: none a .noticia__destello.
+*/
+
+@media (max-width: 700px) {
+  .tiempo, .marca small { display: none; }
+  .contenedor { padding: 18px 12px 35px; }
+  .panel__titulo { flex-direction: column; }
+  .controles { grid-template-columns: 1fr; }
+  .control { justify-content: flex-start; padding-left: 16px; }
+  .noticia { grid-template-columns: 1fr; }
+  .noticia__visual { min-height: 190px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+  .noticia__destello { animation: none; }
+}

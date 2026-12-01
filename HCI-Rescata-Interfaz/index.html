@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Actividad de HCI: mejora una interfaz con controles de accesibilidad">
+  <title>UX Lab | Rescata esta interfaz</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera">
+    <div class="marca"><span class="marca__icono" aria-hidden="true">✦</span><strong>UX LAB</strong><small>HCI · UNIDAD 9</small></div>
+    <span class="tiempo">RETO DE 15 MINUTOS</span>
+  </header>
+
+  <main id="contenido" class="contenedor">
+    <section class="intro" aria-labelledby="titulo">
+      <p class="etiqueta">MISIÓN 04 · ACCESIBILIDAD</p>
+      <h1 id="titulo">Rescata esta <em>interfaz.</em></h1>
+      <p>La noticia tiene texto pequeño, contraste insuficiente y una animación que distrae. Tu misión es conseguir que el usuario pueda adaptar la experiencia a sus necesidades.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="panelTitulo">
+      <div class="panel__titulo">
+        <div><p class="etiqueta etiqueta--violeta">PANEL DE PREFERENCIAS</p><h2 id="panelTitulo">Tres cambios. Una experiencia mejor.</h2></div>
+        <span class="pendiente">POR PROGRAMAR</span>
+      </div>
+      <div class="controles" role="group" aria-label="Preferencias de accesibilidad">
+        <button class="control" id="btnTexto" type="button" aria-pressed="false"><span aria-hidden="true">A+</span> Texto grande</button>
+        <button class="control" id="btnContraste" type="button" aria-pressed="false"><span aria-hidden="true">◐</span> Alto contraste</button>
+        <button class="control" id="btnMovimiento" type="button" aria-pressed="false"><span aria-hidden="true">Ⅱ</span> Reducir movimiento</button>
+      </div>
+      <p class="pista">Busca los comentarios TODO en los archivos CSS y JavaScript. Los botones todavía no tienen funcionalidad.</p>
+      <p id="estado" class="feedback" role="status" aria-live="polite">Estado inicial: todavía no se han aplicado preferencias.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="vistaTitulo">
+      <p class="etiqueta etiqueta--violeta">VISTA PREVIA</p>
+      <h2 id="vistaTitulo">¿Puedes mejorar su lectura?</h2>
+      <article class="noticia" aria-labelledby="noticiaTitulo">
+        <div class="noticia__visual" role="img" aria-label="Ilustración abstracta sobre ciencia y tecnología">
+          <div class="noticia__orbita" aria-hidden="true"></div>
+          <div class="noticia__destello" aria-hidden="true">✦</div>
+          <span>CIENCIA &amp; TECNOLOGÍA</span>
+        </div>
+        <div class="noticia__contenido">
+          <p class="noticia__meta">ACTUALIDAD · 5 MIN DE LECTURA</p>
+          <h3 id="noticiaTitulo">Una tecnología que acerca el futuro a las personas</h3>
+          <p class="noticia__texto">La tecnología mejora nuestra vida cuando podemos comprenderla y utilizarla sin dificultad. Una interfaz accesible permite que más personas encuentren información y completen sus tareas de forma autónoma.</p>
+          <p class="noticia__texto">El tamaño de letra, el contraste y las animaciones influyen en la comodidad de lectura. Experimenta con estas propiedades y analiza el resultado desde HCI.</p>
+          <a href="#reflexion">Ir a la reflexión final ↗</a>
+        </div>
+      </article>
+    </section>
+
+    <aside class="reflexion" id="reflexion" aria-labelledby="reflexionTitulo">
+      <span class="reflexion__icono" aria-hidden="true">?</span>
+      <div><h2 id="reflexionTitulo">Pregunta HCI</h2><p>¿Qué mejora ha tenido mayor impacto en la comprensión de la noticia? Justifica tu respuesta utilizando un principio de usabilidad.</p></div>
+    </aside>
+  </main>
+  <footer class="pie">EUNIV · HCI · HTML5 + CSS3 + JavaScript</footer>
+</body>
+</html>
