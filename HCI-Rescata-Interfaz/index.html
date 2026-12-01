@@ -19,12 +19,12 @@
     <section class="intro" aria-labelledby="titulo">
       <p class="etiqueta">MISIÓN 04 · ACCESIBILIDAD</p>
       <h1 id="titulo">Rescata esta <em>interfaz.</em></h1>
-      <p>La noticia tiene texto pequeño, contraste insuficiente y una animación que distrae. Tu misión es conseguir que el usuario pueda adaptar la experiencia a sus necesidades.</p>
+      <p>Compara la versión original con una versión corregida. Después programa tres preferencias de accesibilidad y observa cómo mejora la experiencia sin alterar el original.</p>
     </section>
 
     <section class="panel" aria-labelledby="panelTitulo">
       <div class="panel__titulo">
-        <div><p class="etiqueta etiqueta--violeta">PANEL DE PREFERENCIAS</p><h2 id="panelTitulo">Tres cambios. Una experiencia mejor.</h2></div>
+        <div><p class="etiqueta etiqueta--violeta">PANEL DE PREFERENCIAS</p><h2 id="panelTitulo">Personaliza la versión mejorada.</h2></div>
         <span class="pendiente">POR PROGRAMAR</span>
       </div>
       <div class="controles" role="group" aria-label="Preferencias de accesibilidad">
@@ -32,27 +32,62 @@
         <button class="control" id="btnContraste" type="button" aria-pressed="false"><span aria-hidden="true">◐</span> Alto contraste</button>
         <button class="control" id="btnMovimiento" type="button" aria-pressed="false"><span aria-hidden="true">Ⅱ</span> Reducir movimiento</button>
       </div>
-      <p class="pista">Busca los comentarios TODO en los archivos CSS y JavaScript. Los botones todavía no tienen funcionalidad.</p>
+      <p class="pista">Los controles actuarán únicamente sobre la versión «Después». Completa los TODO del CSS y JavaScript; la versión «Antes» permanecerá sin cambios.</p>
       <p id="estado" class="feedback" role="status" aria-live="polite">Estado inicial: todavía no se han aplicado preferencias.</p>
     </section>
 
     <section class="panel" aria-labelledby="vistaTitulo">
-      <p class="etiqueta etiqueta--violeta">VISTA PREVIA</p>
-      <h2 id="vistaTitulo">¿Puedes mejorar su lectura?</h2>
-      <article class="noticia" aria-labelledby="noticiaTitulo">
-        <div class="noticia__visual" role="img" aria-label="Ilustración abstracta sobre ciencia y tecnología">
-          <div class="noticia__orbita" aria-hidden="true"></div>
-          <div class="noticia__destello" aria-hidden="true">✦</div>
-          <span>CIENCIA &amp; TECNOLOGÍA</span>
+      <p class="etiqueta etiqueta--violeta">COMPARADOR DE USABILIDAD</p>
+      <h2 id="vistaTitulo">La misma noticia, dos experiencias.</h2>
+      <p class="comparacion__ayuda">Observa la legibilidad, el contraste y el movimiento. Las mejoras de los botones deben afectar solo a la columna derecha.</p>
+
+      <div class="comparacion">
+        <div class="comparacion__columna">
+          <div class="comparacion__cabecera comparacion__cabecera--antes">
+            <span class="comparacion__numero">01</span>
+            <div><strong>ANTES</strong><small>Versión original · Sin corregir</small></div>
+            <span aria-hidden="true" class="comparacion__simbolo">✕</span>
+          </div>
+          <article class="noticia noticia--antes" aria-labelledby="noticiaAntesTitulo">
+            <div class="noticia__visual" role="img" aria-label="Ilustración abstracta sobre ciencia y tecnología">
+              <div class="noticia__orbita" aria-hidden="true"></div>
+              <div class="noticia__destello" aria-hidden="true">✦</div>
+              <span>CIENCIA &amp; TECNOLOGÍA</span>
+            </div>
+            <div class="noticia__contenido">
+              <p class="noticia__meta">ACTUALIDAD · 5 MIN DE LECTURA</p>
+              <h3 id="noticiaAntesTitulo">Una tecnología que acerca el futuro a las personas</h3>
+              <p class="noticia__texto">La tecnología mejora nuestra vida cuando podemos comprenderla y utilizarla sin dificultad. Una interfaz accesible permite que más personas encuentren información y completen sus tareas de forma autónoma.</p>
+              <p class="noticia__texto">El tamaño de letra, el contraste y las animaciones influyen en la comodidad de lectura. Experimenta con estas propiedades y analiza el resultado desde HCI.</p>
+              <a href="#reflexion">Ir a la reflexión final ↗</a>
+            </div>
+          </article>
+          <p class="comparacion__pie">Texto pequeño · Contraste débil · Movimiento constante</p>
         </div>
-        <div class="noticia__contenido">
-          <p class="noticia__meta">ACTUALIDAD · 5 MIN DE LECTURA</p>
-          <h3 id="noticiaTitulo">Una tecnología que acerca el futuro a las personas</h3>
-          <p class="noticia__texto">La tecnología mejora nuestra vida cuando podemos comprenderla y utilizarla sin dificultad. Una interfaz accesible permite que más personas encuentren información y completen sus tareas de forma autónoma.</p>
-          <p class="noticia__texto">El tamaño de letra, el contraste y las animaciones influyen en la comodidad de lectura. Experimenta con estas propiedades y analiza el resultado desde HCI.</p>
-          <a href="#reflexion">Ir a la reflexión final ↗</a>
+
+        <div class="comparacion__columna">
+          <div class="comparacion__cabecera comparacion__cabecera--despues">
+            <span class="comparacion__numero">02</span>
+            <div><strong>DESPUÉS</strong><small>Versión accesible · Personalizable</small></div>
+            <span aria-hidden="true" class="comparacion__simbolo">✓</span>
+          </div>
+          <article class="noticia noticia--despues" id="despues" aria-labelledby="noticiaDespuesTitulo">
+            <div class="noticia__visual" role="img" aria-label="Ilustración abstracta sobre ciencia y tecnología">
+              <div class="noticia__orbita" aria-hidden="true"></div>
+              <div class="noticia__destello" aria-hidden="true">✦</div>
+              <span>CIENCIA &amp; TECNOLOGÍA</span>
+            </div>
+            <div class="noticia__contenido">
+              <p class="noticia__meta">ACTUALIDAD · 5 MIN DE LECTURA</p>
+              <h3 id="noticiaDespuesTitulo">Una tecnología que acerca el futuro a las personas</h3>
+              <p class="noticia__texto">La tecnología mejora nuestra vida cuando podemos comprenderla y utilizarla sin dificultad. Una interfaz accesible permite que más personas encuentren información y completen sus tareas de forma autónoma.</p>
+              <p class="noticia__texto">El tamaño de letra, el contraste y las animaciones influyen en la comodidad de lectura. Experimenta con estas propiedades y analiza el resultado desde HCI.</p>
+              <a href="#reflexion">Ir a la reflexión final ↗</a>
+            </div>
+          </article>
+          <p class="comparacion__pie comparacion__pie--bien">Tipografía legible · Buen contraste · Movimiento suave</p>
         </div>
-      </article>
+      </div>
     </section>
 
     <aside class="reflexion" id="reflexion" aria-labelledby="reflexionTitulo">

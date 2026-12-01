@@ -9,18 +9,19 @@ const preferencias = [
 ];
 
 const estado = document.getElementById('estado');
+const vistaMejorada = document.getElementById('despues');
 
 preferencias.forEach(preferencia => {
   const boton = document.getElementById(preferencia.botonId);
   boton.addEventListener('click', () => {
-    // TODO 4: activa/desactiva la clase sobre el body.
-    // Pista: document.body.classList.toggle(preferencia.claseCss);
+    // TODO 4: activa/desactiva la clase SOLO sobre la noticia #despues.
+    // Pista: vistaMejorada.classList.toggle(preferencia.claseCss);
 
     // TODO 5: refleja el estado real en el botón (aria-pressed).
     // Pista: boton.setAttribute('aria-pressed', String(activado));
 
     // TODO 6: comunica al usuario qué preferencia acaba de cambiar.
-    // Pista: estado.textContent = 'Preferencia aplicada: ...';
+    // Pista: estado.textContent = preferencia.nombre + ': activada/desactivada';
   });
 });
 
