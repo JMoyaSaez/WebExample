@@ -1,49 +1,67 @@
-# ACTIVIDAD HCI · ANTES Y DESPUÉS: Rescata esta interfaz
+# UX LAB · U9 · ACTIVIDAD HCI: Dos webs, dos experiencias
 
-**Duración:** 10–15 minutos · **Modalidad:** individual · **Tecnologías:** HTML5, CSS3 y JavaScript
+**Duración:** 15 minutos · **Modalidad:** individual · **Tecnologías:** HTML5, CSS3 y JavaScript
 
-## El reto
+## Contexto
 
-La misma noticia aparece dos veces:
+Imagina que trabajas como desarrollador/a de **NEXO**, un portal de noticias tecnológicas. La primera versión de su web recibe quejas: cuesta leer, hay demasiadas distracciones y en móvil aparece desplazamiento horizontal.
 
-- **ANTES (izquierda):** web deliberadamente mal diseñada. Tiene letra pequeña, contraste insuficiente y una animación que distrae. Es el caso de estudio; **no la modifiques**.
-- **DESPUÉS (derecha):** web con una base de lectura mejorada. Tu misión es añadir **tres preferencias interactivas** para que cada persona pueda adaptar la experiencia a sus necesidades.
+El equipo de diseño ha creado una segunda versión, más clara, responsiva y accesible. Ahora necesita que tú programes tres controles de personalización.
 
-Al pulsar cada botón, **solo debe cambiar la versión «Después»**. Así podrás observar y explicar las diferencias entre ambas versiones.
+**Abre `index.html` y pulsa «Ver la web corregida».** Navegarás a una segunda página completa, `mejorada.html`. No son dos tarjetas en una misma pantalla: **son dos versiones del sitio NEXO**, con el mismo contenido principal.
 
-## ¿Qué tienes que programar?
-
-1. **Texto grande:** aumenta los párrafos de la columna derecha a **20 px**, con interlineado **1.8**.
-2. **Alto contraste:** cambia los párrafos de la columna derecha a un tono muy oscuro (**#071426**).
-3. **Reducir movimiento:** detén la animación decorativa de la columna derecha.
-
-Los tres botones deben poder **activar y desactivar** su efecto por separado.
-
-## Plan de trabajo (15 minutos)
-
-| Tiempo | Acción |
+| Primera pantalla | Segunda pantalla |
 |---|---|
-| 0–2 min | Abre la web y compara «Antes» y «Después». Identifica los tres problemas. |
-| 2–7 min | Completa **TODO 1, 2 y 3** en `styles.css`. |
-| 7–12 min | Completa **TODO 4, 5 y 6** en `app.js`. |
-| 12–15 min | Prueba los botones y publica los archivos en GitHub. |
+| `index.html` · Web sin corregir | `mejorada.html` · Web corregida |
+| Letra pequeña y poco contraste | Texto legible y jerarquía clara |
+| Publicidad y distracciones | Contenido prioritario |
+| Animación muy rápida | Movimiento sutil |
+| Ancho fijo, problemática en móvil | Diseño responsivo |
+| **Solo analizar** | **Analizar y programar** |
+
+## Tu misión
+
+En la **pantalla corregida**, completa seis TODO para hacer funcionar tres botones:
+
+1. **Texto grande:** cambiar el tamaño de los párrafos del artículo a **20 px** y su interlineado a **1.8**.
+2. **Alto contraste:** cambiar el color de los párrafos del artículo a **#071426**.
+3. **Reducir movimiento:** desactivar la animación decorativa del artículo.
+
+**Importante:** no debes editar `index.html` ni modificar los estilos de la versión sin corregir. Todos los cambios interactivos se aplicarán al artículo `#despues` de `mejorada.html`.
+
+## Propuesta de 15 minutos
+
+| Tiempo | Actividad |
+|---|---|
+| 0–3 min | Visita ambas pantallas. Anota tres diferencias de usabilidad. |
+| 3–8 min | Resuelve **TODO 1, 2 y 3** al final de `styles.css`. |
+| 8–12 min | Resuelve **TODO 4, 5 y 6** de `app.js`. |
+| 12–15 min | Comprueba los controles y sube los archivos a GitHub. |
 
 ## Archivos
 
-- `index.html`: incluye las dos versiones y los botones; está preparado.
-- `styles.css`: completa los tres bloques CSS marcados como **TODO 1–3**.
-- `app.js`: completa los tres bloques de interacción marcados como **TODO 4–6**.
+- **`index.html`**: primera pantalla, deliberadamente mal diseñada. No editar.
+- **`mejorada.html`**: segunda pantalla, con correcciones de UX y controles preparados.
+- **`styles.css`**: estilos de ambas pantallas y tres TODO para personalizar el artículo corregido.
+- **`app.js`**: lógica de los botones y tres TODO de interacción.
+- **`INSTRUCCIONES.md`**: este documento.
 
-### Pistas (sin darte la solución completa)
+### Pistas de código
 
-El elemento de la columna derecha tiene `id="despues"`. JavaScript ya lo selecciona en la variable `vistaMejorada`. Para activar y desactivar una preferencia:
+En `app.js` ya existe la referencia:
+
+```js
+const vistaMejorada = document.getElementById('despues');
+```
+
+Para activar y desactivar una clase:
 
 ```js
 const activado = vistaMejorada.classList.toggle(preferencia.claseCss);
 boton.setAttribute('aria-pressed', String(activado));
 ```
 
-En CSS, delimita cada regla con `#despues` para que **no altere la columna izquierda**. Por ejemplo:
+En `styles.css` asegúrate de que las reglas solo afecten al artículo de `mejorada.html`:
 
 ```css
 #despues.texto-grande .noticia__texto {
@@ -52,25 +70,29 @@ En CSS, delimita cada regla con `#despues` para que **no altere la columna izqui
 }
 ```
 
-Recuerda mostrar un mensaje comprensible en `estado.textContent` después de cada clic. **No necesitas instalar dependencias.**
+También debes anunciar el cambio en `estado.textContent`. **No necesitas instalar librerías ni utilizar un servidor.**
 
-## Pruebas que debes superar
+## Checklist de pruebas
 
-- [ ] «Antes» conserva siempre sus problemas y no cambia al pulsar botones.
-- [ ] «Después» es más legible desde el principio.
-- [ ] Los tres botones funcionan de forma independiente en «Después».
-- [ ] Pulsar de nuevo un botón desactiva su preferencia.
+- [ ] Puedo navegar de la web sin corregir a la corregida y volver.
+- [ ] Son pantallas distintas, no dos columnas de la misma página.
+- [ ] La web original permanece intacta después de mis cambios.
+- [ ] Los tres botones de la web corregida se pueden activar y desactivar por separado.
 - [ ] Cada botón refleja su estado mediante `aria-pressed`.
-- [ ] El mensaje inferior anuncia el último cambio.
-- [ ] Puedes navegar con **Tab** y activar los botones con **Intro** o **Espacio**.
-- [ ] En móvil, las dos versiones se apilan para mantener la lectura.
+- [ ] Un mensaje accesible informa del último cambio.
+- [ ] Los controles funcionan usando Tab, Intro y Espacio.
+- [ ] La pantalla corregida se adapta a móvil sin desplazamiento horizontal.
 
-## Entrega en GitHub
+## Entrega
 
-Sube los cuatro archivos **`index.html`, `styles.css`, `app.js` e `INSTRUCCIONES.md`** a la raíz de tu repositorio. Activa **GitHub Pages** en la rama principal y carpeta raíz. Comparte la URL publicada.
+Sube **los cinco archivos** al mismo repositorio de GitHub. En **Settings → Pages**, publica la rama principal desde la carpeta raíz.
 
-**Reflexión para entregar (dos frases):** ¿Qué problema de la versión «Antes» perjudica más la experiencia? ¿Qué mejora de la versión «Después» aporta más valor y por qué?
+GitHub Pages abrirá automáticamente `index.html` (versión original), y el botón «Ver la web corregida» te llevará a `mejorada.html`.
 
-**Extra, si terminas antes:** guarda y restaura las preferencias mediante `localStorage`.
+**Reflexión (dos frases):** ¿Qué error de la primera web perjudica más al usuario? ¿Qué decisión de la segunda web aporta mayor mejora y por qué?
 
-> **Idea clave de HCI:** la accesibilidad básica debe formar parte del diseño inicial; las preferencias permiten adaptar todavía más la experiencia a cada usuario.
+### Si terminas antes
+
+Utiliza `localStorage` para recordar las tres preferencias de lectura al volver a visitar la pantalla corregida.
+
+> **Idea clave HCI:** la accesibilidad básica no debe depender de un botón opcional. Una web debe funcionar bien desde el principio; los controles de personalización aportan un nivel adicional de adaptación.

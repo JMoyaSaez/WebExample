@@ -3,98 +3,76 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Actividad de HCI: mejora una interfaz con controles de accesibilidad">
-  <title>UX Lab | Rescata esta interfaz</title>
+  <meta name="description" content="Actividad didáctica de HCI: pantalla de una web sin correcciones de usabilidad.">
+  <title>ANTES · Web sin corregir | UX Lab</title>
   <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
 </head>
-<body>
+<body class="pantalla-antes">
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
-  <header class="cabecera">
-    <div class="marca"><span class="marca__icono" aria-hidden="true">✦</span><strong>UX LAB</strong><small>HCI · UNIDAD 9</small></div>
-    <span class="tiempo">RETO DE 15 MINUTOS</span>
+
+  <header class="laboratorio">
+    <div class="laboratorio__marca"><span class="laboratorio__icono" aria-hidden="true">✦</span><strong>UX LAB</strong><small>HCI · UNIDAD 9</small></div>
+    <nav class="laboratorio__nav" aria-label="Cambiar entre las dos pantallas">
+      <a href="index.html" aria-current="page"><span class="punto punto--rojo"></span>01 · Sin corregir</a>
+      <a href="mejorada.html"><span class="punto punto--verde"></span>02 · Corregida <span aria-hidden="true">→</span></a>
+    </nav>
   </header>
 
-  <main id="contenido" class="contenedor">
-    <section class="intro" aria-labelledby="titulo">
-      <p class="etiqueta">MISIÓN 04 · ACCESIBILIDAD</p>
-      <h1 id="titulo">Rescata esta <em>interfaz.</em></h1>
-      <p>Compara la versión original con una versión corregida. Después programa tres preferencias de accesibilidad y observa cómo mejora la experiencia sin alterar el original.</p>
-    </section>
+  <div class="guia guia--antes">
+    <div>
+      <span class="guia__etiqueta">PANTALLA 01 / 02</span>
+      <h2>Así NO debería diseñarse una web.</h2>
+      <p>Explora esta página. Observa el tamaño de letra, el contraste, la sobrecarga visual, las animaciones y qué ocurre si la abres en el móvil.</p>
+    </div>
+    <a class="guia__boton" href="mejorada.html">Ver la web corregida <span aria-hidden="true">→</span></a>
+  </div>
 
-    <section class="panel" aria-labelledby="panelTitulo">
-      <div class="panel__titulo">
-        <div><p class="etiqueta etiqueta--violeta">PANEL DE PREFERENCIAS</p><h2 id="panelTitulo">Personaliza la versión mejorada.</h2></div>
-        <span class="pendiente">POR PROGRAMAR</span>
-      </div>
-      <div class="controles" role="group" aria-label="Preferencias de accesibilidad">
-        <button class="control" id="btnTexto" type="button" aria-pressed="false"><span aria-hidden="true">A+</span> Texto grande</button>
-        <button class="control" id="btnContraste" type="button" aria-pressed="false"><span aria-hidden="true">◐</span> Alto contraste</button>
-        <button class="control" id="btnMovimiento" type="button" aria-pressed="false"><span aria-hidden="true">Ⅱ</span> Reducir movimiento</button>
-      </div>
-      <p class="pista">Los controles actuarán únicamente sobre la versión «Después». Completa los TODO del CSS y JavaScript; la versión «Antes» permanecerá sin cambios.</p>
-      <p id="estado" class="feedback" role="status" aria-live="polite">Estado inicial: todavía no se han aplicado preferencias.</p>
-    </section>
+  <main class="antes" id="contenido">
+    <div class="antes__cabecera">
+      <div class="antes__logo"><span aria-hidden="true">✴</span> NEXO <small>El futuro ya está aquí</small></div>
+      <nav class="antes__menu" aria-label="Secciones de NEXO">
+        <a href="#noticia">HOME</a><a href="#noticia">TECH</a><a href="#noticia">SCIENCE</a><a href="#noticia">TRENDING</a><a href="#mas">MORE</a>
+      </nav>
+    </div>
 
-    <section class="panel" aria-labelledby="vistaTitulo">
-      <p class="etiqueta etiqueta--violeta">COMPARADOR DE USABILIDAD</p>
-      <h2 id="vistaTitulo">La misma noticia, dos experiencias.</h2>
-      <p class="comparacion__ayuda">Observa la legibilidad, el contraste y el movimiento. Las mejoras de los botones deben afectar solo a la columna derecha.</p>
+    <div class="antes__alarma" aria-label="Anuncio destacado">
+      <span class="antes__parpadeo">● LIVE NOW</span> ¡LO ÚLTIMO! · NOTICIAS · TENDENCIAS · DESCUBRIMIENTOS · MÁS ACTUALIDAD · NUEVO
+    </div>
 
-      <div class="comparacion">
-        <div class="comparacion__columna">
-          <div class="comparacion__cabecera comparacion__cabecera--antes">
-            <span class="comparacion__numero">01</span>
-            <div><strong>ANTES</strong><small>Versión original · Sin corregir</small></div>
-            <span aria-hidden="true" class="comparacion__simbolo">✕</span>
+    <div class="antes__columnas">
+      <div class="antes__principal">
+        <div class="antes__cinta">EXCLUSIVA / ÚLTIMA HORA / TOP STORY / CONTENIDO ESPECIAL</div>
+        <article class="antes__articulo" id="noticia">
+          <div class="antes__meta">ACTUALIDAD · 5 MIN DE LECTURA · RECOMENDADO · HOY</div>
+          <h1>Una tecnología que acerca el futuro a las personas</h1>
+          <p>La tecnología mejora nuestra vida cuando podemos comprenderla y utilizarla sin dificultad. Una interfaz accesible permite que más personas encuentren información y completen sus tareas de forma autónoma.</p>
+          <div class="antes__imagen" role="img" aria-label="Ilustración decorativa de tecnología">
+            <div class="antes__orbita" aria-hidden="true"></div>
+            <div class="antes__estrella" aria-hidden="true">✦</div>
+            <span>CIENCIA &amp; TECNOLOGÍA</span>
           </div>
-          <article class="noticia noticia--antes" aria-labelledby="noticiaAntesTitulo">
-            <div class="noticia__visual" role="img" aria-label="Ilustración abstracta sobre ciencia y tecnología">
-              <div class="noticia__orbita" aria-hidden="true"></div>
-              <div class="noticia__destello" aria-hidden="true">✦</div>
-              <span>CIENCIA &amp; TECNOLOGÍA</span>
-            </div>
-            <div class="noticia__contenido">
-              <p class="noticia__meta">ACTUALIDAD · 5 MIN DE LECTURA</p>
-              <h3 id="noticiaAntesTitulo">Una tecnología que acerca el futuro a las personas</h3>
-              <p class="noticia__texto">La tecnología mejora nuestra vida cuando podemos comprenderla y utilizarla sin dificultad. Una interfaz accesible permite que más personas encuentren información y completen sus tareas de forma autónoma.</p>
-              <p class="noticia__texto">El tamaño de letra, el contraste y las animaciones influyen en la comodidad de lectura. Experimenta con estas propiedades y analiza el resultado desde HCI.</p>
-              <a href="#reflexion">Ir a la reflexión final ↗</a>
-            </div>
-          </article>
-          <p class="comparacion__pie">Texto pequeño · Contraste débil · Movimiento constante</p>
-        </div>
-
-        <div class="comparacion__columna">
-          <div class="comparacion__cabecera comparacion__cabecera--despues">
-            <span class="comparacion__numero">02</span>
-            <div><strong>DESPUÉS</strong><small>Versión accesible · Personalizable</small></div>
-            <span aria-hidden="true" class="comparacion__simbolo">✓</span>
-          </div>
-          <article class="noticia noticia--despues" id="despues" aria-labelledby="noticiaDespuesTitulo">
-            <div class="noticia__visual" role="img" aria-label="Ilustración abstracta sobre ciencia y tecnología">
-              <div class="noticia__orbita" aria-hidden="true"></div>
-              <div class="noticia__destello" aria-hidden="true">✦</div>
-              <span>CIENCIA &amp; TECNOLOGÍA</span>
-            </div>
-            <div class="noticia__contenido">
-              <p class="noticia__meta">ACTUALIDAD · 5 MIN DE LECTURA</p>
-              <h3 id="noticiaDespuesTitulo">Una tecnología que acerca el futuro a las personas</h3>
-              <p class="noticia__texto">La tecnología mejora nuestra vida cuando podemos comprenderla y utilizarla sin dificultad. Una interfaz accesible permite que más personas encuentren información y completen sus tareas de forma autónoma.</p>
-              <p class="noticia__texto">El tamaño de letra, el contraste y las animaciones influyen en la comodidad de lectura. Experimenta con estas propiedades y analiza el resultado desde HCI.</p>
-              <a href="#reflexion">Ir a la reflexión final ↗</a>
-            </div>
-          </article>
-          <p class="comparacion__pie comparacion__pie--bien">Tipografía legible · Buen contraste · Movimiento suave</p>
-        </div>
+          <p>El tamaño de letra, el contraste y las animaciones influyen en la comodidad de lectura. Experimenta con estas propiedades y analiza el resultado desde HCI.</p>
+          <a class="antes__cta" href="#mas">CONTINÚA LEYENDO ››</a>
+          <div class="antes__etiquetas" aria-hidden="true"><span>#NOVEDAD</span><span>#FUTURO</span><span>#TRENDING</span><span>#TOP10</span></div>
+        </article>
       </div>
-    </section>
 
-    <aside class="reflexion" id="reflexion" aria-labelledby="reflexionTitulo">
-      <span class="reflexion__icono" aria-hidden="true">?</span>
-      <div><h2 id="reflexionTitulo">Pregunta HCI</h2><p>¿Qué mejora ha tenido mayor impacto en la comprensión de la noticia? Justifica tu respuesta utilizando un principio de usabilidad.</p></div>
-    </aside>
+      <aside class="antes__sidebar" id="mas" aria-label="Contenido secundario">
+        <div class="antes__anuncio"><span class="antes__parpadeo">¡NO TE LO PIERDAS!</span><strong>MUCHO MÁS CONTENIDO</strong><small>Noticias, tendencias, actualidad y mucho más. ¡DESCÚBRELO!</small></div>
+        <div class="antes__tarjeta"><strong>TOP TRENDING ★</strong><p>El futuro de las experiencias digitales está cambiando.</p><a href="#noticia">VER MÁS +</a></div>
+        <div class="antes__tarjeta"><strong>HOY EN NEXO</strong><p>Descubre la tecnología que transforma nuestras vidas.</p><a href="#noticia">ÚLTIMAS NOTICIAS +</a></div>
+      </aside>
+    </div>
   </main>
-  <footer class="pie">EUNIV · HCI · HTML5 + CSS3 + JavaScript</footer>
+
+  <section class="guia guia--pie" aria-label="Continuar el ejercicio">
+    <div>
+      <span class="guia__etiqueta">PREGUNTA HCI</span>
+      <h2>¿Qué te ha dificultado la lectura?</h2>
+      <p>Piensa en tres problemas concretos y compáralos con la segunda pantalla.</p>
+    </div>
+    <a class="guia__boton" href="mejorada.html">Pasar a la web corregida <span aria-hidden="true">→</span></a>
+  </section>
+  <footer class="pie">EUNIV · HCI · Ejemplo de interfaz con problemas intencionados</footer>
 </body>
 </html>

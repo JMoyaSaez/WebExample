@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Actividad didáctica de HCI: pantalla de una web corregida y personalizable.">
+  <title>DESPUÉS · Web corregida | UX Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body class="pantalla-despues">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="laboratorio">
+    <div class="laboratorio__marca"><span class="laboratorio__icono" aria-hidden="true">✦</span><strong>UX LAB</strong><small>HCI · UNIDAD 9</small></div>
+    <nav class="laboratorio__nav" aria-label="Cambiar entre las dos pantallas">
+      <a href="index.html"><span class="punto punto--rojo"></span>01 · Sin corregir</a>
+      <a href="mejorada.html" aria-current="page"><span class="punto punto--verde"></span>02 · Corregida <span aria-hidden="true">→</span></a>
+    </nav>
+  </header>
+
+  <div class="guia guia--despues">
+    <div>
+      <span class="guia__etiqueta">PANTALLA 02 / 02</span>
+      <h2>La misma web, diseñada para las personas.</h2>
+      <p>Observa la jerarquía, los espacios, la tipografía y la navegación. Después programa tres preferencias para personalizar todavía más la lectura.</p>
+    </div>
+    <a class="guia__boton guia__boton--secundario" href="index.html"><span aria-hidden="true">←</span> Revisar la original</a>
+  </div>
+
+  <main class="despues" id="contenido">
+    <header class="despues__cabecera">
+      <a class="despues__logo" href="#inicio"><span aria-hidden="true">✴</span><span>NEXO <small>Ciencia y tecnología</small></span></a>
+      <nav class="despues__menu" aria-label="Navegación principal de NEXO">
+        <a href="#inicio">Inicio</a>
+        <a href="#articulo">Actualidad</a>
+        <a href="#criterios">Acerca de NEXO</a>
+      </nav>
+    </header>
+
+    <section class="despues__hero" id="inicio" aria-labelledby="titular">
+      <div class="despues__hero-contenido">
+        <p class="despues__etiqueta"><span class="despues__punto"></span> CIENCIA Y TECNOLOGÍA</p>
+        <h1 id="titular">Una tecnología que acerca el futuro a las personas</h1>
+        <p class="despues__resumen">La innovación tiene sentido cuando todos podemos comprenderla y utilizarla. Descubre cómo el diseño de interfaces transforma la experiencia digital.</p>
+        <a class="despues__cta" href="#articulo">Leer el artículo <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="despues__hero-visual" role="img" aria-label="Ilustración abstracta sobre tecnología y conectividad">
+        <div class="despues__orbita" aria-hidden="true"></div>
+        <div class="despues__estrella" aria-hidden="true">✦</div>
+      </div>
+    </section>
+
+    <section class="preferencias" aria-labelledby="preferenciasTitulo">
+      <div class="preferencias__cabecera">
+        <div>
+          <p class="despues__etiqueta">LABORATORIO INTERACTIVO · 15 MIN</p>
+          <h2 id="preferenciasTitulo">Personaliza tu lectura</h2>
+          <p>Tu reto: programar estos tres botones. Las opciones actuarán únicamente sobre el artículo de esta pantalla.</p>
+        </div>
+        <span class="preferencias__pendiente">POR PROGRAMAR</span>
+      </div>
+      <div class="preferencias__botones" role="group" aria-label="Preferencias de accesibilidad">
+        <button class="control" id="btnTexto" type="button" aria-pressed="false"><span aria-hidden="true">A+</span> Texto grande</button>
+        <button class="control" id="btnContraste" type="button" aria-pressed="false"><span aria-hidden="true">◐</span> Alto contraste</button>
+        <button class="control" id="btnMovimiento" type="button" aria-pressed="false"><span aria-hidden="true">Ⅱ</span> Reducir movimiento</button>
+      </div>
+      <p class="preferencias__ayuda">Completa los bloques TODO de <code>styles.css</code> y <code>app.js</code>.</p>
+      <p class="preferencias__estado" id="estado" role="status" aria-live="polite">Estado inicial: todavía no se han aplicado preferencias.</p>
+    </section>
+
+    <div class="despues__contenido">
+      <article class="noticia" id="despues" aria-labelledby="noticiaTitulo">
+        <div class="noticia__meta"><span class="noticia__categoria">ACTUALIDAD</span><span>5 min de lectura</span></div>
+        <h2 id="noticiaTitulo">Tecnología para una experiencia más humana</h2>
+        <div class="noticia__visual" role="img" aria-label="Ilustración editorial de ciencia y tecnología con figura geométrica luminosa">
+          <div class="noticia__anillo" aria-hidden="true"></div>
+          <div class="noticia__destello" aria-hidden="true">✦</div>
+        </div>
+        <p class="noticia__texto">La tecnología mejora nuestra vida cuando podemos comprenderla y utilizarla sin dificultad. Una interfaz accesible permite que más personas encuentren información y completen sus tareas de forma autónoma.</p>
+        <p class="noticia__texto">El tamaño de letra, el contraste y las animaciones influyen en la comodidad de lectura. Experimenta con estas propiedades y analiza el resultado desde HCI.</p>
+      </article>
+
+      <aside class="criterios" id="criterios" aria-labelledby="criteriosTitulo">
+        <p class="despues__etiqueta">DISEÑO CENTRADO EN EL USUARIO</p>
+        <h2 id="criteriosTitulo">¿Qué hemos corregido?</h2>
+        <ul>
+          <li><span aria-hidden="true">✓</span><div><strong>Jerarquía clara</strong><p>Un título principal y una llamada a la acción fáciles de encontrar.</p></div></li>
+          <li><span aria-hidden="true">✓</span><div><strong>Lectura cómoda</strong><p>Más contraste, tamaño adecuado y espacios de respiración.</p></div></li>
+          <li><span aria-hidden="true">✓</span><div><strong>Diseño responsivo</strong><p>El contenido se reorganiza sin provocar desplazamiento horizontal.</p></div></li>
+          <li><span aria-hidden="true">✓</span><div><strong>Accesibilidad</strong><p>Navegación por teclado, estados claros y movimiento moderado.</p></div></li>
+        </ul>
+      </aside>
+    </div>
+
+    <section class="reflexion" aria-labelledby="reflexionTitulo">
+      <div class="reflexion__icono" aria-hidden="true">?</div>
+      <div><h2 id="reflexionTitulo">Reflexión final</h2><p>¿Qué tres decisiones de diseño explican mejor el cambio entre ambas webs? Relaciónalas con principios de usabilidad de HCI.</p></div>
+      <a href="index.html">Volver a comparar <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+  <footer class="pie">EUNIV · HCI · HTML5 + CSS3 + JavaScript</footer>
+</body>
+</html>
