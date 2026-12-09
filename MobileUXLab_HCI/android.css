@@ -1,0 +1,6 @@
+/* TODO 1: personaliza los colores de Material Design 3. Cambia --accent y
+   --accent-soft y conserva contraste suficiente con --on-accent y --accent-ink. */
+[data-platform="android"]{--surface:#f1f7ef;--on-surface:#18251c;--on-muted:#43564a;--accent:#356a48;--on-accent:#fff;--accent-soft:#c7e9cf;--accent-ink:#17462a;--nav-surface:#e2eee2;--outline:#839487;--cover-radius:22px;--play-radius:23px;--nav-border:0}
+[data-platform="android"][data-theme="dark"]{--surface:#18241d;--on-surface:#edf5eb;--on-muted:#b7c8b9;--accent:#a1d6ae;--on-accent:#123b21;--accent-soft:#365b42;--accent-ink:#d3f4d9;--nav-surface:#243529;--outline:#748779}
+[data-platform="android"] .screen{font-family:Roboto,"Segoe UI",system-ui,sans-serif}
+[data-platform="android"] .track-info{background:var(--nav-surface);border-radius:16px;padding:12px;margin-top:10px}

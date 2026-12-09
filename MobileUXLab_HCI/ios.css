@@ -1,0 +1,12 @@
+[data-platform="ios"]{--surface:#fafafd;--on-surface:#181821;--on-muted:#575760;--accent:#b31d48;--on-accent:#fff;--accent-soft:#f9e5ed;--accent-ink:#a21841;--nav-surface:#f5f5f9;--outline:#9595a1;--cover-radius:10px;--play-radius:50%;--nav-border:1px solid #d5d5df}
+[data-platform="ios"][data-theme="dark"]{--surface:#141418;--on-surface:#f3f3f8;--on-muted:#b9b9c3;--accent:#ff8aa9;--on-accent:#351020;--accent-soft:#482435;--accent-ink:#ff9eba;--nav-surface:#222229;--outline:#72727d;--nav-border:1px solid #3c3c46}
+[data-platform="ios"] .screen{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;--safe-top:46px;--safe-bottom:27px}
+[data-platform="ios"] .camera{width:86px;height:25px;border-radius:22px;top:6px}
+[data-platform="ios"].classic-notch .camera{width:142px;height:25px;top:0;border-radius:0 0 16px 16px}
+[data-platform="ios"] .app-logo{background:transparent;color:var(--accent)}
+[data-platform="ios"] .transport .play-button{background:transparent;color:var(--on-surface);width:64px}
+[data-platform="ios"] .play-button svg{width:40px;height:40px}
+[data-platform="ios"] .app-nav button[aria-current] .nav-icon{background:transparent}
+[data-platform="ios"] .app-nav button[aria-current]{color:var(--accent)}
+[data-platform="ios"] .track-info{margin-top:20px}
+[data-platform="ios"] .track-badge{border:0;color:var(--on-muted)}

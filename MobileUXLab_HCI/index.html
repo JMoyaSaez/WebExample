@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es" data-platform="android" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f7fb"><title>Mobile UX Lab · HCI</title>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="android.css"><link rel="stylesheet" href="ios.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><defs>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l12-7z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M5 5v14m14-14L8 12l11 7z"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M19 5v14M5 5l11 7-11 7z"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 8l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="16" rx="3" ry="2.5"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+<symbol id="i-volume" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+</defs></svg>
+<header class="lab-header"><div class="brand-mark" aria-hidden="true">UX</div><div><p class="eyebrow">HCI · UNIDAD 10</p><h1>Mobile UX Lab</h1></div><span class="duration">Práctica · 15 min</span></header>
+<main class="workspace">
+<aside class="lab-panel" aria-labelledby="lab-title">
+<p class="eyebrow">LABORATORIO INTERACTIVO</p><h2 id="lab-title">Una app, dos experiencias.</h2><p>Explora cómo cambia la interfaz sin cambiar la tarea: escuchar música.</p>
+<fieldset><legend>01 · Plataforma</legend><div class="platform-switch"><label><input type="radio" name="platform" value="android" checked><span>Android<small>Material Design 3</small></span></label><label><input type="radio" name="platform" value="ios"><span>iOS<small>Apple HIG</small></span></label></div></fieldset>
+<fieldset><legend>02 · Condiciones de uso</legend>
+<label class="setting"><span>Modo oscuro</span><input id="dark" type="checkbox" role="switch"></label>
+<label class="setting"><span>Texto ampliado</span><input id="large" type="checkbox" role="switch"></label>
+<label class="setting"><span>Mostrar Safe Areas</span><input id="safe" type="checkbox" role="switch"></label>
+<label class="setting"><span>Reducir movimiento</span><input id="motion" type="checkbox" role="switch"></label>
+<label class="setting" id="notch-setting" hidden><span>Simular notch clásico</span><input id="notch" type="checkbox" role="switch"></label>
+</fieldset>
+<div class="insight"><span class="eyebrow">OBSERVA</span><p id="platform-note">Android: superficies tonales, botón principal destacado y navegación inferior con indicador de selección.</p></div>
+<details class="challenge"><summary>03 · Tu reto (10–15 min)</summary><ol><li>Alterna Android e iOS mientras suena una pista.</li><li>Cambia los colores de Android en <code>android.css</code> (TODO 1).</li><li>Añade un botón para reiniciar la pista en <code>index.html</code> y <code>app.js</code> (TODO 2).</li><li>Comprueba teclado, texto ampliado y Safe Areas. Publica el resultado.</li></ol></details>
+</aside>
+<section class="stage" aria-label="Simulación del dispositivo móvil"><div class="stage-heading"><span class="live-dot"></span><span id="device-label">ANDROID · MATERIAL 3</span></div>
+<div class="device" id="device">
+<div class="screen" id="screen">
+<div class="system-top" aria-hidden="true"><span>9:41</span><div class="camera"></div><span class="system-icons">▴ ◒ ▰</span></div>
+<div class="app-top"><div><p class="app-kicker">PULSE / AUDIO LAB</p><h2 id="app-title">Reproduciendo</h2></div><span class="app-logo" aria-hidden="true"><svg><use href="#i-music"/></svg></span></div>
+<div class="app-body" id="app-body">
+<section id="player-panel" aria-label="Reproductor">
+<div class="cover" id="cover" data-track="0" aria-hidden="true"><div class="cover-sun"></div><div class="cover-grid"></div><div class="cover-orbit"></div><span class="cover-tag">PULSE<br>SESSIONS</span><span class="cover-number" id="cover-number">01</span></div>
+<div class="track-info"><div><h3 id="track-title">Electric Sunset</h3><p id="track-artist">Pulse Lab · Synthwave</p></div><span class="track-badge">DEMO</span></div>
+<label class="sr-only" for="seek">Posición de reproducción</label><input class="seek" id="seek" type="range" min="0" max="1000" value="0" disabled><div class="time-row"><span id="elapsed">0:00</span><span id="duration">0:00</span></div>
+<div class="transport"><button class="transport-secondary" id="prev" aria-label="Pista anterior"><svg><use href="#i-prev"/></svg></button><button class="play-button" id="play" aria-label="Reproducir"><svg><use id="play-icon" href="#i-play"/></svg></button><button class="transport-secondary" id="next" aria-label="Pista siguiente"><svg><use href="#i-next"/></svg></button>
+<!-- TODO 2: añade aquí un botón id="restart" con aria-label="Reiniciar pista". Pista: usa un icono o el símbolo ↺. -->
+</div>
+<div class="volume"><svg aria-hidden="true"><use href="#i-volume"/></svg><label class="sr-only" for="volume">Volumen</label><input id="volume" type="range" min="0" max="100" value="60"><output id="volume-value" for="volume">60%</output></div>
+<p id="player-error" role="alert" hidden></p>
+</section>
+<section id="library-panel" aria-labelledby="library-title" hidden><h3 id="library-title">Tu biblioteca</h3><p class="library-intro">Tres pistas originales generadas para este laboratorio.</p><div id="tracks" class="tracks"></div></section>
+</div>
+<nav class="app-nav" aria-label="Navegación de la aplicación"><button id="nav-player" aria-controls="player-panel" aria-current="page"><span class="nav-icon"><svg><use href="#i-music"/></svg></span><span>Reproductor</span></button><button id="nav-library" aria-controls="library-panel"><span class="nav-icon"><svg><use href="#i-list"/></svg></span><span>Biblioteca</span></button></nav>
+<div class="system-bottom" aria-hidden="true"><span></span></div><div class="safe-overlay" aria-hidden="true"><span>Zona superior reservada</span><span>Zona inferior reservada</span></div>
+</div></div><p class="stage-caption">Simulación web de patrones móviles · No es un emulador nativo</p></section>
+<aside class="notes" aria-label="Conceptos de HCI"><p class="eyebrow">QUÉ ESTÁS APRENDIENDO</p><h2>Diseña para el contexto.</h2><div class="note"><span>01</span><div><h3>Consistencia</h3><p>Misma música, controles y estado. Cambia el lenguaje visual.</p></div></div><div class="note"><span>02</span><div><h3>Ergonomía</h3><p>Acciones principales visibles y superficies táctiles amplias.</p></div></div><div class="note"><span>03</span><div><h3>Accesibilidad</h3><p>El texto crece sin perder contenido. Prueba también el teclado.</p></div></div><div class="note"><span>04</span><div><h3>Safe Areas</h3><p>Los controles respetan el espacio del sistema. Activa las guías.</p></div></div><div class="question"><strong>Reflexiona</strong><p>¿Qué cambiarías si el usuario solo pudiera utilizar una mano?</p></div></aside>
+</main><footer>Mobile UX Lab · HCI · HTML5 / CSS3 / JavaScript · Audio local original</footer>
+<audio id="audio" preload="metadata" src="assets/electric-sunset.mp3"></audio><div id="feedback" class="sr-only" role="status" aria-live="polite"></div>
+</body></html>
