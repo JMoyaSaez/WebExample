@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VR Experience Lab · HCI U11</title>
+<meta name="description" content="Laboratorio HCI: experimenta, mejora y evalúa una interfaz de realidad virtual.">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="topbar"><a class="brand" href="#main"><span class="brand-icon" aria-hidden="true">✦</span><span>VR <b>Experience Lab</b><small>eUniv · HCI · Unidad 11 / Clase 2</small></span></a><div class="top-actions"><span class="chip"><i></i> SIMULACIÓN WEB</span><button id="motion" class="secondary" aria-pressed="false">Movimiento reducido: no</button><button id="reset" class="secondary">Reiniciar</button></div></header>
+<main id="main">
+<nav aria-label="Fases de la actividad" class="steps" id="steps"></nav>
+<section id="brief" class="page">
+<div class="hero">
+<div class="hero-copy"><span class="eyebrow">LABORATORIO DE USABILIDAD INMERSIVA</span><h1>Una misión.<br><em>Dos experiencias.</em></h1><p>Estás a bordo de una estación orbital. Tres sistemas requieren tu intervención. Experimenta cómo el diseño de la interfaz cambia tu capacidad para resolverlos.</p><div class="hero-meta"><span>◷ 10–15 min</span><span>✦ 3 objetivos</span><span>▣ Sin gafas VR</span></div><button id="start" class="primary">Comenzar misión A <span aria-hidden="true">→</span></button></div>
+<div class="hero-art"><div class="orbital-grid"></div><div class="hero-status"><span>ÓRBITA TERRESTRE</span><strong>ESTACIÓN EUNIV-11</strong><small>● Enlace de entrenamiento</small></div></div>
+</div>
+<div class="intro-grid"><article class="card"><span class="num">01</span><h2>Experimenta</h2><p>Resuelve la misma misión con dos diseños. Observa los errores, las dudas y el tiempo empleado.</p></article><article class="card"><span class="num">02</span><h2>Rediseña</h2><p>Aplica cambios de usabilidad, orientación, accesibilidad y feedback. Decide qué merece la pena mejorar.</p></article><article class="card"><span class="num">03</span><h2>Evalúa</h2><p>Compara tus datos, explica qué principio de HCI aplicaste y reflexiona sobre el efecto del aprendizaje.</p></article></div>
+<aside class="note"><strong>Objetivo docente:</strong> comprender que la inmersión no garantiza una buena experiencia. Este entorno es una simulación visual de VR en pantalla; no reproduce seguimiento de cabeza, visión estereoscópica ni sensaciones físicas reales.</aside>
+</section>
+<section id="trial" class="page" hidden>
+<div class="section-head"><div><span class="eyebrow" id="trial-label"></span><h1 id="trial-title"></h1><p id="trial-intro"></p></div><div class="metrics" aria-label="Medidas de la misión"><div><small>TIEMPO</small><strong id="timer">00:00</strong></div><div><small>ACCIONES</small><strong id="actions">0</strong></div><div><small>ERRORES</small><strong id="errors">0</strong></div></div></div>
+<div class="mission-grid">
+<aside class="card mission-aside"><span class="eyebrow">Tu misión</span><h2>Recuperar la estación</h2><ol id="objectives" class="objectives"></ol><div class="progress"><div id="mission-bar"></div></div><p id="progress-label" class="small"></p><hr><h3>Cómo moverte</h3><p class="small">Usa las flechas de la vista, el teclado ← → con el foco en el visor o toca los destinos cuando estén disponibles.</p><button id="hint" class="secondary full">Necesito una pista</button><p id="hint-text" role="status" class="hint-text"></p></aside>
+<div class="sim-wrap">
+<div id="viewport" class="viewport" tabindex="0" aria-label="Visor simulado. Flechas izquierda y derecha para girar entre los sectores.">
+<div class="view-status"><span class="view-tag" id="station-tag">SECTOR</span><span id="orientation" class="view-tag"></span><button id="fullscreen" class="view-tag" aria-label="Activar pantalla completa">⛶</button></div>
+<div class="scene" id="scene">
+<div class="floor"></div><div class="ceiling"></div><div class="window"><div class="window-img"></div><span class="window-shine"></span></div>
+<div class="strut left"></div><div class="strut right"></div>
+<div class="ambient" id="ambient"></div>
+<div class="console"><div class="console-top"><span id="console-id"></span><span class="console-dots" aria-hidden="true">● ● ●</span></div><h2 id="console-title"></h2><p id="console-desc"></p><div id="controls" class="controls"></div><div id="console-feedback" class="console-feedback" role="status"></div><div class="console-foot"><span>ESTACIÓN EUNIV-11</span><span id="system-state"></span></div></div>
+<div class="clutter" id="clutter" aria-hidden="true"><span>SYS.AX 08 F</span><span>0.42 · TLM B</span><span>BUS 84%<br>LN 02</span><span>AZ 04 / 16</span><span>SYNC RX<br>0x2F</span></div>
+</div>
+<div class="move-bar"><button id="turnleft" aria-label="Girar a la izquierda">←</button><div id="nav-center"></div><button id="turnright" aria-label="Girar a la derecha">→</button></div></div>
+<div id="sector-nav" class="sector-nav" aria-label="Seleccionar sector"></div></div>
+</div>
+<div id="trial-complete" class="complete card" hidden><div><h2>¡Misión completada!</h2><p id="completion-text"></p></div><button id="next-trial" class="primary"></button></div>
+<aside class="note" id="trial-note"><strong>Seguridad:</strong> el movimiento es voluntario, limitado y puede desactivarse. No se provocan mareos deliberadamente.</aside>
+</section>
+<section id="workshop" class="page" hidden>
+<div class="section-head"><div><span class="eyebrow">FASE 03 · DISEÑO CENTRADO EN EL USUARIO</span><h1>Rediseña la experiencia</h1><p>Activa las mejoras que consideres necesarias antes de volver a realizar la misión. Cada decisión cambiará la interfaz de la versión B.</p></div></div>
+<div class="workshop-grid"><div class="card"><h2>Configuración HCI</h2><div id="settings-list"></div><button id="recommended" class="secondary">Aplicar todas las buenas prácticas</button></div>
+<div class="stack"><article class="card preview-card"><span class="eyebrow">Previsualización interactiva</span><h2 id="preview-title">Consola de ejemplo</h2><div id="preview-console" class="preview-console"><span>SYS.02</span><strong id="preview-label">Panel de control</strong><button id="preview-button">AX-01</button><p id="preview-feedback" role="status"></p><span id="preview-clutter">RX 0x4C · TM 44 · AX 12</span></div><p class="small" id="preview-caption"></p></article><article class="card"><h2>Confort visual</h2><label for="fov">Campo de visión simulado <output id="fov-val">80°</output></label><input id="fov" type="range" min="60" max="100" step="5" value="80"><p class="small">Ajusta el encuadre visual (no es el FOV óptico de un visor real).</p><label for="speed">Transición de giro <output id="speed-val">Suave</output></label><select id="speed"><option value="instant">Instantánea</option><option value="smooth" selected>Suave</option></select><p class="small">El modo global de movimiento reducido siempre tiene prioridad.</p></article><article class="card"><h3>Antes de continuar</h3><p>Piensa: ¿qué cambio reducirá más errores? ¿Cuál favorecerá la orientación?</p><label for="prediction">Mi hipótesis (opcional)</label><textarea id="prediction" rows="3" placeholder="Espero que..."></textarea><button id="start-b" class="primary full">Comenzar misión B →</button></article></div></div>
+</section>
+<section id="results" class="page" hidden>
+<div class="section-head"><div><span class="eyebrow">FASE 05 · EVALUACIÓN</span><h1>De la experiencia a la evidencia</h1><p>Los datos se han medido durante tus dos misiones, sin valores inventados.</p></div><button id="download" class="primary">Descargar informe .txt</button></div>
+<div class="metric-cards" id="result-metrics"></div>
+<div class="result-grid"><article class="card"><h2>Comparativa de las dos interfaces</h2><div id="chart" class="compare-chart"></div><p class="small">Menos suele ser mejor en tiempo, acciones y errores, pero analiza la causa. Repetir la misión puede generar un efecto de aprendizaje: no es un experimento controlado.</p></article><article class="card"><h2>Decisiones de diseño</h2><div id="result-settings"></div></article></div>
+<div class="result-grid"><article class="card"><h2>Comprueba lo aprendido</h2><div id="quiz"></div><button id="grade" class="secondary">Comprobar respuestas</button><p id="quiz-score" role="status"></p></article><article class="card"><h2>Reflexión HCI</h2><form id="reflection"><label for="reflection1">¿Qué cambio tuvo más impacto y por qué?</label><textarea id="reflection1" rows="3" placeholder="Relaciona el cambio con una heurística..."></textarea><label for="reflection2">¿Qué no podemos evaluar con esta simulación?</label><textarea id="reflection2" rows="3" placeholder="Visión estereoscópica, seguimiento, confort físico..."></textarea><p class="small">Tu informe incluye estas respuestas si las escribes antes de descargarlo. Nada se envía a un servidor.</p></form></article></div>
+<div class="note key"><strong>Idea clave</strong><p>La calidad de la realidad virtual se mide por lo que las personas pueden hacer, no solo por lo que pueden ver.</p></div>
+<button id="again" class="secondary">Volver a empezar</button>
+</section>
+</main>
+<footer><span>HCI · Unidad 11 · Realidad Virtual</span><span>HTML5 · CSS3 · JavaScript · Simulación didáctica</span></footer>
+<noscript>Activa JavaScript para realizar la actividad interactiva.</noscript>
+</body></html>
